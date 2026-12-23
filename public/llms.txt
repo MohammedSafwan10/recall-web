@@ -1,0 +1,22 @@
+# Recall
+
+> Fast, minimal native macOS clipboard manager. Press Option + V anywhere to search, preview, pin, and paste text and images stored locally on your Mac.
+
+- Website: https://recall.nexdark.com
+- Latest macOS Download (Apple Silicon, macOS 14+): https://github.com/MohammedSafwan10/Recall/releases/latest/download/Recall-arm64.dmg
+- Source Code (MIT License): https://github.com/MohammedSafwan10/Recall
+- Built by: NexDark Labs (https://nexdark.com)
+
+## Key Facts
+
+- Native Swift, AppKit, SwiftUI, and SQLite (WAL mode), approximately 2.1 MB app bundle with zero external dependencies.
+- Global `Option + V` floating panel that works over full-screen macOS spaces and snaps near the cursor or text caret.
+- Stores text, links, code snippets, hex colors (with live swatches), and screenshots/images (with Retina thumbnails).
+- Supports multi-word search, pinning unlimited items to the top, full preview via `Space`, Launch at Login (`SMAppService`), and configurable unpinned history limits (default 5,000 text items and 100 images).
+- 100% local storage at `~/Library/Application Support/Recall/` with zero network requests, zero analytics, and automatic skipping of password manager items marked `ConcealedType` or `TransientType`.
+
+## Pages
+
+- [Home](https://recall.nexdark.com/): Product overview, interactive clipboard preview, shortcuts, and macOS download.
+- [Privacy Policy](https://recall.nexdark.com/privacy): Local-only storage, password manager exclusion, and Accessibility permission usage.
+- [Terms and License](https://recall.nexdark.com/terms): MIT open-source license and terms.

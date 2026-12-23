@@ -2,9 +2,36 @@
 interface Props {
   title: string;
   description: string;
+  path?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, path = '/' } = Astro.props;
+const siteUrl = 'https://recall.nexdark.com';
+const canonical = new URL(path, siteUrl).toString();
+const ogImage = `${siteUrl}/recall-icon.png`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Recall',
+  operatingSystem: 'macOS 14+',
+  applicationCategory: 'UtilitiesApplication',
+  description: 'Native Swift clipboard manager for macOS. Press Option + V anywhere to search, preview, pin, and paste text and images from local SQLite.',
+  url: siteUrl,
+  downloadUrl: 'https://github.com/MohammedSafwan10/Recall/releases/latest/download/Recall-arm64.dmg',
+  softwareVersion: '1.0.0',
+  license: 'https://github.com/MohammedSafwan10/Recall/blob/main/LICENSE',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  author: {
+    '@type': 'Organization',
+    name: 'NexDark Labs',
+    url: 'https://nexdark.com',
+  },
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -13,7 +40,25 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#f5f4f0" />
+    <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href="/recall-icon.png" />
+    <link rel="apple-touch-icon" href="/recall-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Recall" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
     <link rel="stylesheet" href="/font.css" />
     <link rel="stylesheet" href="/menu.css" />
     <link rel="stylesheet" href="/styles.css" />
