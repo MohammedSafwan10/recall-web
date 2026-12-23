@@ -98,78 +98,22 @@ const repoUrl = 'https://github.com/MohammedSafwan10/Recall';
 
   <main>
     <section class="section" id="features">
-      <div class="section-head">
-        <h2>Everything you copied, organized.</h2>
-        <p>Local clipboard history with no account or cloud sync.</p>
-      </div>
-
-      <div class="bento">
-        <div class="tile tile-wide">
-          <div>
-            <h3>Multi-word search</h3>
-            <p>Press Option + V and type. Matches words in any order, plus the app you copied from.</p>
-          </div>
-          <div class="search-box">
-            <label for="bento-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search sample clips</label>
-            <input id="bento-search" class="search-input" type="text" placeholder="chrome, baker, 3b82f6" />
-            <button type="button" class="btn-ghost btn-sm" id="bento-reset">Reset</button>
-          </div>
-          <div class="mini-list" id="bento-list"></div>
+      <div class="features-grid">
+        <div class="feature-item">
+          <h3>Multi-word search</h3>
+          <p>Press Option + V and type any word or app name to filter up to 5,000 text clips and 100 images.</p>
         </div>
-
-        <div class="tile tile-narrow">
-          <div>
-            <h3>Pin to top</h3>
-            <p>Press Cmd + P to lock links, addresses, or images at the top so they never expire.</p>
-          </div>
-          <div class="pin-card">
-            <div class="pin-row is-pinned">
-              <span>https://recall.nexdark.com</span>
-              <span class="pin-tag">Pinned</span>
-            </div>
-            <div class="pin-row is-pinned">
-              <span><span class="swatch-inline" style="background:#3B82F6;"></span>#3B82F6</span>
-              <span class="pin-tag">Pinned</span>
-            </div>
-            <div class="pin-row">
-              <span>221B Baker Street, London</span>
-              <span class="pin-tag">2m</span>
-            </div>
-          </div>
+        <div class="feature-item">
+          <h3>Pin to top</h3>
+          <p>Press Cmd + P to lock links, addresses, or images at the top so they never expire.</p>
         </div>
-
-        <div class="tile tile-half">
-          <div>
-            <h3>Full preview on Space</h3>
-            <p>Inspect full-resolution screenshots or read long notes before pasting. Press Enter to paste right from preview.</p>
-          </div>
-          <div class="pin-card">
-            <div class="pin-row is-pinned">
-              <span>Canyon photo · 1678×1348 · 4.0 MB</span>
-              <span class="kbd">Space</span>
-            </div>
-            <div class="pin-row">
-              <span>Flight confirmation #K92M4 · Gate B12</span>
-              <span class="kbd">↵</span>
-            </div>
-          </div>
+        <div class="feature-item">
+          <h3>Full preview</h3>
+          <p>Press Space on any row to inspect full-resolution screenshots or long notes before pasting.</p>
         </div>
-
-        <div class="tile tile-half">
-          <div>
-            <h3>Private and local</h3>
-            <p>Everything stays on your Mac. Recall makes zero network calls and skips password managers.</p>
-          </div>
-          <div class="privacy-grid">
-            <div class="privacy-pill">
-              <strong>Passwords skipped</strong>
-              Apple Passwords, 1Password, Bitwarden
-            </div>
-            <div class="privacy-pill">
-              <strong>Smart storage</strong>
-              Up to 5,000 text clips and 100 images
-            </div>
-          </div>
+        <div class="feature-item">
+          <h3>Private and local</h3>
+          <p>Zero accounts, cloud sync, or tracking. Password managers like Apple Passwords, 1Password, and Bitwarden are skipped.</p>
         </div>
       </div>
     </section>
@@ -189,10 +133,6 @@ const repoUrl = 'https://github.com/MohammedSafwan10/Recall';
           <div class="kbd-group"><span class="kbd">↵</span></div>
         </div>
         <div class="shortcut-card">
-          <span>Quick paste top items</span>
-          <div class="kbd-group"><span class="kbd">⌘</span><span class="kbd">1–9</span></div>
-        </div>
-        <div class="shortcut-card">
           <span>Preview full image or text</span>
           <div class="kbd-group"><span class="kbd">Space</span></div>
         </div>
@@ -201,12 +141,8 @@ const repoUrl = 'https://github.com/MohammedSafwan10/Recall';
           <div class="kbd-group"><span class="kbd">⌘</span><span class="kbd">P</span></div>
         </div>
         <div class="shortcut-card">
-          <span>Switch filter tabs</span>
-          <div class="kbd-group"><span class="kbd">Tab</span></div>
-        </div>
-        <div class="shortcut-card">
-          <span>Delete selected item</span>
-          <div class="kbd-group"><span class="kbd">⌘</span><span class="kbd">⌫</span></div>
+          <span>Quick paste top items</span>
+          <div class="kbd-group"><span class="kbd">⌘</span><span class="kbd">1–9</span></div>
         </div>
         <div class="shortcut-card">
           <span>Close preview or window</span>
@@ -217,26 +153,11 @@ const repoUrl = 'https://github.com/MohammedSafwan10/Recall';
 
     <section class="section" id="install">
       <div class="download-band">
-        <img src="/recall-icon.png" alt="Recall app icon" width="72" height="72" class="download-icon" />
+        <img src="/recall-icon.png" alt="Recall app icon" width="68" height="68" class="download-icon" />
         <h2>Download Recall</h2>
-        <p>Free, open source, and Apple-notarized. Works on macOS 14+ with Apple Silicon.</p>
+        <p>Free, open source, and Apple-notarized for macOS 14+ on Apple Silicon.</p>
         <div class="hero-actions" style="margin-bottom:0;">
           <a class="btn-primary" href={downloadUrl}>Download for macOS</a>
-        </div>
-
-        <div class="download-steps">
-          <div class="download-step">
-            <strong>1. Download DMG</strong>
-            Drag Recall into Applications.
-          </div>
-          <div class="download-step">
-            <strong>2. Press Option + V</strong>
-            Opens right at your cursor.
-          </div>
-          <div class="download-step">
-            <strong>3. Allow Auto-Paste</strong>
-            One toggle in System Settings.
-          </div>
         </div>
       </div>
     </section>
@@ -248,54 +169,10 @@ const repoUrl = 'https://github.com/MohammedSafwan10/Recall';
       <a href="/privacy">Privacy</a>
       <a href="/terms">Terms</a>
       <a href={repoUrl}>GitHub</a>
-      <a href={downloadUrl}>Download v1.0.1</a>
     </div>
   </footer>
 
   <script is:inline>
-    const ITEMS = [
-      { text: 'https://recall.nexdark.com/#install', app: 'Google Chrome', pinned: true },
-      { text: '221B Baker Street, Apt 4B, London', app: 'Google Chrome', pinned: false },
-      { text: '#3B82F6', app: 'Figma', pinned: false },
-      { text: 'Photo · 1678×1348 · 4.0 MB', app: 'Finder', pinned: false }
-    ];
-
-    const input = document.getElementById('bento-search');
-    const list = document.getElementById('bento-list');
-    const reset = document.getElementById('bento-reset');
-
-    function render() {
-      const tokens = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      const filtered = ITEMS.filter((item) => {
-        if (!tokens.length) return true;
-        const hay = `${item.text} ${item.app}`.toLowerCase();
-        return tokens.every((t) => hay.includes(t));
-      });
-
-      list.innerHTML = '';
-      if (!filtered.length) {
-        const empty = document.createElement('div');
-        empty.className = 'mini-row';
-        empty.innerHTML = '<span class="mini-row-meta">No matching items</span>';
-        list.appendChild(empty);
-        return;
-      }
-
-      filtered.forEach((item) => {
-        const row = document.createElement('div');
-        row.className = 'mini-row';
-        row.innerHTML = `<span class="mini-row-text">${item.text}</span><span class="mini-row-meta">${item.pinned ? 'Pinned · ' : ''}${item.app}</span>`;
-        list.appendChild(row);
-      });
-    }
-
-    input.addEventListener('input', render);
-    reset.addEventListener('click', () => {
-      input.value = '';
-      render();
-    });
-    render();
-
     const menuToggle = document.getElementById('menu-toggle');
     const mobileDrawer = document.getElementById('mobile-drawer');
     if (menuToggle && mobileDrawer) {
