@@ -33,27 +33,14 @@ const repoUrl = 'https://github.com/MohammedSafwan10/Recall';
       <a class="text-link" href="#install">How to install</a>
     </div>
 
-    <div class="work" aria-label="Interactive Recall preview">
-      <div class="mac-panel" id="hero-panel">
-        <div class="mac-drag-bar"><div class="mac-drag-pill"></div></div>
-        <div class="mac-search">
-          <label for="hero-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search clipboard</label>
-          <input id="hero-search" type="text" placeholder="Search clipboard..." autocomplete="off" />
-          <span class="mac-kbd">⌥V</span>
-        </div>
-        <div class="mac-tabs" role="tablist" aria-label="Filter clipboard history">
-          <button class="mac-tab" role="tab" aria-selected="true" data-filter="all">All</button>
-          <button class="mac-tab" role="tab" aria-selected="false" data-filter="pinned">Pinned</button>
-          <button class="mac-tab" role="tab" aria-selected="false" data-filter="image">Images</button>
-          <button class="mac-tab" role="tab" aria-selected="false" data-filter="link">Links</button>
-        </div>
-        <div class="mac-list" id="hero-list"></div>
-      </div>
-
-      <div class="mac-scratchpad" aria-live="polite">
-        <span>Pasted</span>
-        <code id="hero-output">Nothing pasted yet</code>
-      </div>
+    <div class="work" aria-label="Recall running on macOS">
+      <img
+        src="/recall-hero.jpg"
+        alt="Recall clipboard manager floating on macOS showing pinned links, text, a hex color swatch, and a photo thumbnail"
+        width="854"
+        height="982"
+        class="hero-shot"
+      />
     </div>
   </header>
 
@@ -181,34 +168,24 @@ const repoUrl = 'https://github.com/MohammedSafwan10/Recall';
 
   <script is:inline>
     const INITIAL_CLIPS = [
-      { id: 1, kind: 'image', text: 'Screenshot · 2940×1912', app: 'Preview', time: 'now', pinned: true },
-      { id: 2, kind: 'text', text: 'Flight confirmation #K92M4 · Gate B12 at 4:30 PM', app: 'Mail', time: '2m', pinned: true },
-      { id: 3, kind: 'link', text: 'https://maps.apple.com/?q=Airport', app: 'Safari', time: '5m', pinned: false },
-      { id: 4, kind: 'color', text: '#3B82F6', app: 'Figma', time: '9m', pinned: false },
-      { id: 5, kind: 'text', text: '221B Baker Street, Apt 4B, London', app: 'Notes', time: '14m', pinned: false }
+      { id: 1, kind: 'image', text: 'Photo · 1678×1348 · 4.0 MB', app: 'Finder', time: '3m', pinned: false },
+      { id: 2, kind: 'link', text: 'https://recall.nexdark.com/#install', app: 'Google Chrome', time: '2m', pinned: true },
+      { id: 3, kind: 'text', text: '221B Baker Street, Apt 4B, London', app: 'Google Chrome', time: '39s', pinned: false },
+      { id: 4, kind: 'color', text: '#3B82F6', app: 'Google Chrome', time: '1m', pinned: false },
+      { id: 5, kind: 'text', text: 'Flight confirmation #K92M4 · Gate B12 at 4:30 PM', app: 'Mail', time: '9m', pinned: true }
     ];
 
     let clips = INITIAL_CLIPS.map((c) => ({ ...c }));
-    let heroFilter = 'all';
-    let heroQuery = '';
-    let selectedId = clips[0].id;
-
-    const heroList = document.getElementById('hero-list');
-    const heroSearch = document.getElementById('hero-search');
-    const heroOutput = document.getElementById('hero-output');
-    const heroTabs = document.querySelectorAll('.mac-tab');
 
     const sandboxQuery = document.getElementById('sandbox-query');
     const sandboxResults = document.getElementById('sandbox-results');
     const sandboxAdd = document.getElementById('sandbox-add');
     const sandboxReset = document.getElementById('sandbox-reset');
 
-    function filterItems(items, filter, query) {
+    function filterItems(items, query) {
       const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
       return items
         .filter((item) => {
-          if (filter === 'pinned' && !item.pinned) return false;
-          if (filter !== 'all' && filter !== 'pinned' && item.kind !== filter) return false;
           if (!tokens.length) return true;
           const hay = `${item.text} ${item.app} ${item.kind}`.toLowerCase();
           return tokens.every((t) => hay.includes(t));
@@ -216,95 +193,16 @@ const repoUrl = 'https://github.com/MohammedSafwan10/Recall';
         .sort((a, b) => Number(b.pinned) - Number(a.pinned));
     }
 
-    function renderHero() {
-      const visible = filterItems(clips, heroFilter, heroQuery);
-      heroList.innerHTML = '';
+    function renderSandbox() {
+      const visible = filterItems(clips, sandboxQuery.value);
+      sandboxResults.innerHTML = '';
       if (!visible.length) {
-        const empty = document.createElement('div');
-        empty.style.padding = '2.5rem 1rem';
-        empty.style.textAlign = 'center';
-        empty.style.fontSize = '12.5px';
-        empty.style.color = 'rgba(245,245,247,0.62)';
-        empty.textContent = 'No matching items';
-        heroList.appendChild(empty);
+        const empty = document.createElement('p');
+        empty.style.color = 'var(--ink-subtle)';
+        empty.textContent = 'No matching items.';
+        sandboxResults.appendChild(empty);
         return;
       }
-
-      visible.forEach((item, idx) => {
-        const row = document.createElement('div');
-        row.className = 'mac-row' + (item.id === selectedId ? ' is-selected' : '');
-        row.setAttribute('role', 'button');
-        row.setAttribute('tabindex', '0');
-
-        if (item.kind === 'image') {
-          const thumb = document.createElement('div');
-          thumb.className = 'mac-thumb';
-          thumb.innerHTML = '<svg width="42" height="24" viewBox="0 0 42 24" fill="none" aria-hidden="true"><rect x="1" y="1" width="40" height="22" rx="3" stroke="rgba(255,255,255,0.3)"/><rect x="5" y="6" width="14" height="3" rx="1.5" fill="rgba(255,255,255,0.5)"/><rect x="5" y="12" width="24" height="2.5" rx="1.25" fill="rgba(255,255,255,0.24)"/><rect x="5" y="16.5" width="18" height="2.5" rx="1.25" fill="rgba(255,255,255,0.18)"/></svg>';
-          row.appendChild(thumb);
-        } else if (item.kind === 'color') {
-          const sw = document.createElement('div');
-          sw.className = 'mac-swatch';
-          sw.style.background = item.text;
-          row.appendChild(sw);
-        }
-
-        const body = document.createElement('div');
-        body.className = 'mac-row-body';
-
-        const text = document.createElement('div');
-        text.className = 'mac-row-text';
-        text.textContent = item.text;
-        body.appendChild(text);
-
-        const meta = document.createElement('div');
-        meta.className = 'mac-row-meta';
-        meta.textContent = `${item.pinned ? 'Pinned · ' : ''}${item.app} · ${item.time}`;
-        body.appendChild(meta);
-        row.appendChild(body);
-
-        const actions = document.createElement('div');
-        actions.className = 'mac-row-actions';
-
-        const pinBtn = document.createElement('button');
-        pinBtn.type = 'button';
-        pinBtn.className = 'mac-mini-btn' + (item.pinned ? ' is-pinned' : '');
-        pinBtn.textContent = item.pinned ? 'Unpin' : 'Pin';
-        pinBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          item.pinned = !item.pinned;
-          renderHero();
-          renderSandbox();
-        });
-        actions.appendChild(pinBtn);
-
-        if (idx < 9) {
-          const kbd = document.createElement('span');
-          kbd.className = 'mac-kbd';
-          kbd.textContent = `⌘${idx + 1}`;
-          actions.appendChild(kbd);
-        }
-
-        row.appendChild(actions);
-
-        const selectAndPaste = () => {
-          selectedId = item.id;
-          heroOutput.textContent = item.text;
-          renderHero();
-        };
-        row.addEventListener('click', selectAndPaste);
-        row.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            selectAndPaste();
-          }
-        });
-        heroList.appendChild(row);
-      });
-    }
-
-    function renderSandbox() {
-      const visible = filterItems(clips, 'all', sandboxQuery.value);
-      sandboxResults.innerHTML = '';
       visible.forEach((item) => {
         const card = document.createElement('div');
         card.className = 'sandbox-card';
@@ -321,19 +219,6 @@ const repoUrl = 'https://github.com/MohammedSafwan10/Recall';
         sandboxResults.appendChild(card);
       });
     }
-
-    heroTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        heroFilter = tab.dataset.filter;
-        heroTabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
-        renderHero();
-      });
-    });
-
-    heroSearch.addEventListener('input', (e) => {
-      heroQuery = e.target.value;
-      renderHero();
-    });
 
     sandboxQuery.addEventListener('input', renderSandbox);
 
@@ -353,22 +238,15 @@ const repoUrl = 'https://github.com/MohammedSafwan10/Recall';
       } else {
         clips.unshift({ id: Date.now() + extraCount, ...sample, time: 'now', pinned: false });
       }
-      renderHero();
       renderSandbox();
     });
 
     sandboxReset.addEventListener('click', () => {
       clips = INITIAL_CLIPS.map((c) => ({ ...c }));
       sandboxQuery.value = '';
-      heroQuery = '';
-      heroSearch.value = '';
-      heroFilter = 'all';
-      heroTabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.filter === 'all')));
-      renderHero();
       renderSandbox();
     });
 
-    renderHero();
     renderSandbox();
   </script>
 </BaseLayout>
