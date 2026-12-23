@@ -18,7 +18,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <p>
       Recall stores your clipboard history locally on your Mac at
       <code>~/Library/Application Support/Recall/</code>. Recall does not include analytics,
-      telemetry, crash uploaders, accounts, or cloud sync, and makes zero network requests.
+      telemetry, crash uploaders, accounts, or cloud sync, and never sends your clipboard data
+      over the network. The only network request Recall makes is checking
+      <code>https://recall.nexdark.com/appcast.xml</code> for new app updates via Sparkle.
     </p>
 
     <h2>Password managers</h2>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Recall Updates</title>
+    <link>https://recall.nexdark.com</link>
+    <description>Updates for Recall for macOS</description>
+    <language>en</language>
+    <item>
+      <title>Recall 1.2.0</title>
+      <pubDate>Wed, 23 Dec 2026 10:44:09 +0000</pubDate>
+      <sparkle:version>3</sparkle:version>
+      <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:releaseNotesLink>https://github.com/MohammedSafwan10/Recall/releases/tag/v1.2.0</sparkle:releaseNotesLink>
+      <enclosure
+        url="https://github.com/MohammedSafwan10/Recall/releases/download/v1.2.0/Recall-arm64.dmg"
+        sparkle:edSignature="VRQKjd/jnY8mbafSoBxlpifAAl8fPsgYj/DVj6fUQxgMR66ZPWYUrxkYuW5ROEKIaBaaYKHZSS5lkV8S4BkjBg=="
+        length="2929206"
+        type="application/octet-stream"
+      />
+    </item>
+  </channel>
+</rss>
