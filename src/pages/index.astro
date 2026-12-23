@@ -6,150 +6,214 @@ const repoUrl = 'https://github.com/MohammedSafwan10/Recall';
 ---
 <BaseLayout
   title="Recall for macOS"
-  description="Press Option + V anywhere on your Mac to search, preview, pin, and paste everything you copied."
+  description="Press Option + V anywhere on your Mac to search, preview, pin, and paste text and images. Free, local, and Apple-notarized."
 >
-  <header class="ts-window">
-    <nav class="menu" data-ts-menu aria-label="Primary">
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="Primary">
       <a class="brand-link" href="/" rel="home">
-        <img src="/recall-icon.png" alt="Recall app icon" width="24" height="24" />
+        <img src="/recall-icon.png" alt="Recall icon" width="24" height="24" />
         <span>Recall</span>
       </a>
-      <div class="menu-links">
+      <div class="nav-links">
+        <a href="#features">Features</a>
         <a href="#shortcuts">Shortcuts</a>
-        <a href="#install">Install</a>
         <a href="/privacy">Privacy</a>
-        <a href={repoUrl} data-ts-keep>GitHub</a>
+        <a href={repoUrl}>GitHub</a>
       </div>
+      <a class="nav-cta" href={downloadUrl}>Download</a>
     </nav>
+  </div>
 
-    <h1 class="title">Option + V on macOS</h1>
-
-    <p class="context">
-      Everything you copy, right at your cursor. Text, screenshots, links, and colors stay saved privately on your Mac.
+  <header class="hero">
+    <h1>Option + V for Mac.</h1>
+    <p class="hero-sub">
+      Everything you copy, right at your cursor. Text, screenshots, links, and colors saved locally on your Mac.
     </p>
-
-    <div class="action">
-      <a class="ts-button" href={downloadUrl}>Download for macOS</a>
-      <a class="text-link" href="#install">How to install</a>
+    <div class="hero-actions">
+      <a class="btn-primary" href={downloadUrl}>Download for macOS</a>
+      <a class="btn-ghost" href={repoUrl}>View on GitHub</a>
     </div>
+    <p class="hero-meta">macOS 14+ · Apple Silicon · 1.7 MB · Apple-Notarized</p>
 
-    <div class="work" aria-label="Recall running on macOS">
-      <img
-        src="/recall-hero.jpg"
-        alt="Recall clipboard manager floating on macOS showing pinned links, text, a hex color swatch, and a photo thumbnail"
-        width="854"
-        height="982"
-        class="hero-shot"
-      />
+    <div class="mac-stage">
+      <div class="mac-menubar" aria-hidden="true">
+        <div class="mac-menubar-left">
+          <span>Recall</span>
+          <span>Edit</span>
+          <span>History</span>
+        </div>
+        <div class="mac-menubar-right">
+          <span>⌥V</span>
+          <span>100%</span>
+        </div>
+      </div>
+
+      <div class="stage-body">
+        <img
+          src="/recall-window.png"
+          alt="Recall clipboard manager floating on macOS showing pinned links, text, a blue hex swatch, and a photo thumbnail"
+          width="710"
+          height="858"
+          class="stage-window"
+        />
+
+        <div class="stage-aside">
+          <div class="key-combo" aria-label="Option plus V shortcut">
+            <span class="keycap-3d">⌥</span>
+            <span class="key-plus">+</span>
+            <span class="keycap-3d">V</span>
+          </div>
+          <h2>Pops up where you type.</h2>
+          <p>
+            Floats over any app or full-screen space without stealing focus. Drag it by the top handle, pick an item, and it pastes straight into your active window.
+          </p>
+        </div>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="section" id="history">
-      <h2>Keep what you copy</h2>
-      <p class="section-lead">
-        Copy a link, then a screenshot, and macOS overwrites the link. Recall saves up to 5,000 text items and 100 images locally.
-      </p>
+    <section class="section" id="features">
+      <div class="section-head">
+        <h2>Everything you copied, organized.</h2>
+        <p>Fast native Mac app with zero accounts, zero cloud sync, and zero bloat.</p>
+      </div>
 
-      <div class="seam-grid">
-        <div class="seam-panel">
-          <p class="seam-caption">Without Recall</p>
-          <div class="slot-stack">
-            <div class="slot-item is-lost">Flight confirmation #K92M4</div>
-            <div class="slot-item is-lost">Screenshot · 1440×900</div>
-            <div class="slot-item">https://maps.apple.com/?q=Airport</div>
+      <div class="bento">
+        <div class="tile tile-wide">
+          <div>
+            <h3>Instant multi-word search</h3>
+            <p>Press Option + V and type. Matches words in any order, plus the app you copied from.</p>
+          </div>
+          <div class="search-box">
+            <label for="bento-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search sample clips</label>
+            <input id="bento-search" class="search-input" type="text" placeholder="Try: chrome, baker, or 3b82f6" />
+            <button type="button" class="btn-ghost btn-sm" id="bento-reset">Reset</button>
+          </div>
+          <div class="mini-list" id="bento-list"></div>
+        </div>
+
+        <div class="tile tile-narrow">
+          <div>
+            <h3>Pin favorites to the top</h3>
+            <p>Press Cmd + P to lock links, addresses, or images at the top so they never expire.</p>
+          </div>
+          <div class="pin-card">
+            <div class="pin-row is-pinned">
+              <span>https://recall.nexdark.com</span>
+              <span class="pin-tag">Pinned</span>
+            </div>
+            <div class="pin-row is-pinned">
+              <span><span class="swatch-inline" style="background:#3B82F6;"></span>#3B82F6</span>
+              <span class="pin-tag">Pinned</span>
+            </div>
+            <div class="pin-row">
+              <span>221B Baker Street, London</span>
+              <span class="pin-tag">2m</span>
+            </div>
           </div>
         </div>
 
-        <div class="seam-panel is-dark">
-          <p class="seam-caption">With Recall</p>
-          <div class="slot-stack">
-            <div class="slot-item">https://maps.apple.com/?q=Airport</div>
-            <div class="slot-item">Screenshot · 1440×900</div>
-            <div class="slot-item">Flight confirmation #K92M4</div>
+        <div class="tile tile-half">
+          <div>
+            <h3>Full preview on Space</h3>
+            <p>Inspect full-resolution screenshots or read long notes before pasting. Press Enter to paste right from preview.</p>
+          </div>
+          <div class="pin-card">
+            <div class="pin-row is-pinned">
+              <span>Canyon photo · 1678×1348 · 4.0 MB</span>
+              <span class="kbd">Space</span>
+            </div>
+            <div class="pin-row">
+              <span>Flight confirmation #K92M4 · Gate B12</span>
+              <span class="kbd">↵</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tile tile-half">
+          <div>
+            <h3>Private and local</h3>
+            <p>Everything stays on your Mac. Recall makes zero network calls and skips password managers.</p>
+          </div>
+          <div class="privacy-grid">
+            <div class="privacy-pill">
+              <strong>Passwords skipped</strong>
+              Apple Passwords, 1Password, Bitwarden
+            </div>
+            <div class="privacy-pill">
+              <strong>Smart storage</strong>
+              Up to 5,000 text clips and 100 images
+            </div>
           </div>
         </div>
       </div>
-    </section>
-
-    <section class="section" id="search">
-      <h2>Search by word or app</h2>
-      <p class="section-lead">
-        Press Option + V and type. Search matches words in any order, including the source app.
-      </p>
-
-      <div class="sandbox-bar">
-        <label for="sandbox-query" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Filter sample clips</label>
-        <input id="sandbox-query" class="sandbox-input" type="text" placeholder="flight, figma, safari" />
-        <button type="button" class="ts-button-secondary" id="sandbox-add">Copy sample</button>
-        <button type="button" class="ts-button-secondary" id="sandbox-reset">Reset</button>
-      </div>
-
-      <div class="sandbox-results" id="sandbox-results"></div>
-    </section>
-
-    <section class="section" id="essentials">
-      <h2>What stays on your Mac</h2>
-
-      <dl class="spec-list">
-        <div class="spec-row">
-          <dt>Pin what you reuse</dt>
-          <dd>Keep addresses, links, replies, or images pinned to the top. Older unpinned items prune when history hits your limit.</dd>
-        </div>
-        <div class="spec-row">
-          <dt>Preview before you paste</dt>
-          <dd>Press Space on any item to see the full screenshot or read a long note before pasting it into your app.</dd>
-        </div>
-        <div class="spec-row">
-          <dt>Stays on your Mac</dt>
-          <dd>No accounts, no cloud sync, and no tracking. Passwords marked private by Apple Passwords, 1Password, or Bitwarden are skipped.</dd>
-        </div>
-        <div class="spec-row">
-          <dt>Made for macOS</dt>
-          <dd>A 2.1 MB native Mac app. Opens over full-screen windows, drags from the top bar, and supports Launch at Login.</dd>
-        </div>
-      </dl>
     </section>
 
     <section class="section" id="shortcuts">
-      <h2 class="step-heading">Shortcuts</h2>
+      <div class="section-head">
+        <h2>Keyboard first.</h2>
+        <p>Every action is one keystroke away.</p>
+      </div>
 
-      <table class="shortcuts-table">
-        <thead>
-          <tr>
-            <th>Keys</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td><span class="key-cap">Option + V</span></td><td>Open or close Recall anywhere</td></tr>
-          <tr><td><span class="key-cap">Enter</span></td><td>Paste selected item</td></tr>
-          <tr><td><span class="key-cap">Cmd + 1</span> to <span class="key-cap">9</span></td><td>Quick paste top items</td></tr>
-          <tr><td><span class="key-cap">Space</span></td><td>Preview full image or text</td></tr>
-          <tr><td><span class="key-cap">Cmd + P</span></td><td>Pin or unpin to top</td></tr>
-          <tr><td><span class="key-cap">Tab</span></td><td>Switch tabs (All, Pinned, Images, Links)</td></tr>
-          <tr><td><span class="key-cap">Esc</span></td><td>Close</td></tr>
-        </tbody>
-      </table>
+      <div class="shortcut-grid">
+        <div class="shortcut-card">
+          <span>Open or close Recall</span>
+          <div class="kbd-group"><span class="kbd">⌥</span><span class="kbd">V</span></div>
+        </div>
+        <div class="shortcut-card">
+          <span>Paste selected item</span>
+          <div class="kbd-group"><span class="kbd">↵</span></div>
+        </div>
+        <div class="shortcut-card">
+          <span>Quick paste top items</span>
+          <div class="kbd-group"><span class="kbd">⌘</span><span class="kbd">1–9</span></div>
+        </div>
+        <div class="shortcut-card">
+          <span>Preview full image or text</span>
+          <div class="kbd-group"><span class="kbd">Space</span></div>
+        </div>
+        <div class="shortcut-card">
+          <span>Pin or unpin to top</span>
+          <div class="kbd-group"><span class="kbd">⌘</span><span class="kbd">P</span></div>
+        </div>
+        <div class="shortcut-card">
+          <span>Switch filter tabs</span>
+          <div class="kbd-group"><span class="kbd">Tab</span></div>
+        </div>
+        <div class="shortcut-card">
+          <span>Delete selected item</span>
+          <div class="kbd-group"><span class="kbd">⌘</span><span class="kbd">⌫</span></div>
+        </div>
+        <div class="shortcut-card">
+          <span>Close preview or window</span>
+          <div class="kbd-group"><span class="kbd">Esc</span></div>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="install">
-      <h2>Get Recall for Mac</h2>
-      <p class="section-lead">
-        Requires macOS 14 or newer on Apple Silicon.
-      </p>
+      <div class="download-band">
+        <img src="/recall-icon.png" alt="Recall app icon" width="72" height="72" class="download-icon" />
+        <h2>Ready for your Mac.</h2>
+        <p>Free, open source, and Apple-notarized. Works on macOS 14+ with Apple Silicon.</p>
+        <div class="hero-actions" style="margin-bottom:0;">
+          <a class="btn-primary" href={downloadUrl}>Download Recall for macOS</a>
+          <a class="btn-ghost" href={repoUrl}>GitHub</a>
+        </div>
 
-      <div class="install-grid">
-        <div>
-          <ol class="install-steps">
-            <li><strong>Download Recall</strong> and drag it into your Applications folder.</li>
-            <li><strong>Open Recall</strong> and press <strong>Option + V</strong> anywhere on screen.</li>
-            <li><strong>Turn on Auto-Paste</strong> once in System Settings so clicking an item pastes it right away.</li>
-          </ol>
-
-          <div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;">
-            <a class="ts-button" href={downloadUrl}>Download for macOS</a>
-            <a class="text-link" href={repoUrl}>Open source on GitHub</a>
+        <div class="download-steps">
+          <div class="download-step">
+            <strong>1. Download DMG</strong>
+            Drag Recall into Applications.
+          </div>
+          <div class="download-step">
+            <strong>2. Press Option + V</strong>
+            Opens right at your cursor.
+          </div>
+          <div class="download-step">
+            <strong>3. Allow Auto-Paste</strong>
+            One toggle in System Settings.
           </div>
         </div>
       </div>
@@ -162,91 +226,52 @@ const repoUrl = 'https://github.com/MohammedSafwan10/Recall';
       <a href="/privacy">Privacy</a>
       <a href="/terms">Terms</a>
       <a href={repoUrl}>GitHub</a>
-      <a href={downloadUrl}>Download</a>
+      <a href={downloadUrl}>Download v1.0.1</a>
     </div>
   </footer>
 
   <script is:inline>
-    const INITIAL_CLIPS = [
-      { id: 1, kind: 'image', text: 'Photo · 1678×1348 · 4.0 MB', app: 'Finder', time: '3m', pinned: false },
-      { id: 2, kind: 'link', text: 'https://recall.nexdark.com/#install', app: 'Google Chrome', time: '2m', pinned: true },
-      { id: 3, kind: 'text', text: '221B Baker Street, Apt 4B, London', app: 'Google Chrome', time: '39s', pinned: false },
-      { id: 4, kind: 'color', text: '#3B82F6', app: 'Google Chrome', time: '1m', pinned: false },
-      { id: 5, kind: 'text', text: 'Flight confirmation #K92M4 · Gate B12 at 4:30 PM', app: 'Mail', time: '9m', pinned: true }
+    const ITEMS = [
+      { text: 'https://recall.nexdark.com/#install', app: 'Google Chrome', pinned: true },
+      { text: '221B Baker Street, Apt 4B, London', app: 'Google Chrome', pinned: false },
+      { text: '#3B82F6', app: 'Figma', pinned: false },
+      { text: 'Photo · 1678×1348 · 4.0 MB', app: 'Finder', pinned: false }
     ];
 
-    let clips = INITIAL_CLIPS.map((c) => ({ ...c }));
+    const input = document.getElementById('bento-search');
+    const list = document.getElementById('bento-list');
+    const reset = document.getElementById('bento-reset');
 
-    const sandboxQuery = document.getElementById('sandbox-query');
-    const sandboxResults = document.getElementById('sandbox-results');
-    const sandboxAdd = document.getElementById('sandbox-add');
-    const sandboxReset = document.getElementById('sandbox-reset');
+    function render() {
+      const tokens = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const filtered = ITEMS.filter((item) => {
+        if (!tokens.length) return true;
+        const hay = `${item.text} ${item.app}`.toLowerCase();
+        return tokens.every((t) => hay.includes(t));
+      });
 
-    function filterItems(items, query) {
-      const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      return items
-        .filter((item) => {
-          if (!tokens.length) return true;
-          const hay = `${item.text} ${item.app} ${item.kind}`.toLowerCase();
-          return tokens.every((t) => hay.includes(t));
-        })
-        .sort((a, b) => Number(b.pinned) - Number(a.pinned));
-    }
-
-    function renderSandbox() {
-      const visible = filterItems(clips, sandboxQuery.value);
-      sandboxResults.innerHTML = '';
-      if (!visible.length) {
-        const empty = document.createElement('p');
-        empty.style.color = 'var(--ink-subtle)';
-        empty.textContent = 'No matching items.';
-        sandboxResults.appendChild(empty);
+      list.innerHTML = '';
+      if (!filtered.length) {
+        const empty = document.createElement('div');
+        empty.className = 'mini-row';
+        empty.innerHTML = '<span class="mini-row-meta">No matching items</span>';
+        list.appendChild(empty);
         return;
       }
-      visible.forEach((item) => {
-        const card = document.createElement('div');
-        card.className = 'sandbox-card';
 
-        const text = document.createElement('div');
-        text.className = 'sandbox-card-text';
-        text.textContent = item.text;
-        card.appendChild(text);
-
-        const meta = document.createElement('div');
-        meta.className = 'sandbox-card-meta';
-        meta.innerHTML = `<span>${item.app}</span><span>${item.pinned ? 'Pinned' : item.time}</span>`;
-        card.appendChild(meta);
-        sandboxResults.appendChild(card);
+      filtered.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'mini-row';
+        row.innerHTML = `<span class="mini-row-text">${item.text}</span><span class="mini-row-meta">${item.pinned ? 'Pinned · ' : ''}${item.app}</span>`;
+        list.appendChild(row);
       });
     }
 
-    sandboxQuery.addEventListener('input', renderSandbox);
-
-    let extraCount = 0;
-    const extraSamples = [
-      { kind: 'link', text: 'https://nexdark.com', app: 'Safari' },
-      { kind: 'text', text: 'Meeting link: zoom.us/j/948201948', app: 'Calendar' },
-      { kind: 'color', text: '#10B981', app: 'Figma' }
-    ];
-
-    sandboxAdd.addEventListener('click', () => {
-      const sample = extraSamples[extraCount % extraSamples.length];
-      extraCount += 1;
-      const existing = clips.find((c) => c.text === sample.text);
-      if (existing) {
-        existing.time = 'now';
-      } else {
-        clips.unshift({ id: Date.now() + extraCount, ...sample, time: 'now', pinned: false });
-      }
-      renderSandbox();
+    input.addEventListener('input', render);
+    reset.addEventListener('click', () => {
+      input.value = '';
+      render();
     });
-
-    sandboxReset.addEventListener('click', () => {
-      clips = INITIAL_CLIPS.map((c) => ({ ...c }));
-      sandboxQuery.value = '';
-      renderSandbox();
-    });
-
-    renderSandbox();
+    render();
   </script>
 </BaseLayout>

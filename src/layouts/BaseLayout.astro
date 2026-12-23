@@ -16,10 +16,10 @@ const jsonLd = {
   name: 'Recall',
   operatingSystem: 'macOS 14+',
   applicationCategory: 'UtilitiesApplication',
-  description: 'Native Swift clipboard manager for macOS. Press Option + V anywhere to search, preview, pin, and paste text and images from local SQLite.',
+  description: 'Native Swift clipboard manager for macOS. Press Option + V anywhere to search, preview, pin, and paste text and images locally.',
   url: siteUrl,
   downloadUrl: 'https://github.com/MohammedSafwan10/Recall/releases/latest/download/Recall-arm64.dmg',
-  softwareVersion: '1.0.0',
+  softwareVersion: '1.0.1',
   license: 'https://github.com/MohammedSafwan10/Recall/blob/main/LICENSE',
   offers: {
     '@type': 'Offer',
@@ -40,7 +40,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f5f4f0" />
+    <meta name="theme-color" content="#09090b" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href="/recall-icon.png" />
     <link rel="apple-touch-icon" href="/recall-icon.png" />
@@ -60,9 +60,7 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
     <link rel="stylesheet" href="/font.css" />
-    <link rel="stylesheet" href="/menu.css" />
-    <link rel="stylesheet" href="/styles.css?v=3" />
-    <script src="/menu.js" defer></script>
+    <link rel="stylesheet" href="/styles.css?v=4" />
   </head>
   <body>
     <slot />
