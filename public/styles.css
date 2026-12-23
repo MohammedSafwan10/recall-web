@@ -162,16 +162,16 @@ input {
 .hero {
   max-width: var(--max-w);
   margin-inline: auto;
-  padding: clamp(3.5rem, 7vw, 5.75rem) 1.5rem 2.5rem;
+  padding: clamp(2rem, 4vw, 3.25rem) 1.5rem 2rem;
   text-align: center;
 }
 
 .hero h1 {
-  margin: 0 auto 1.15rem;
-  font-size: clamp(2.75rem, 6.2vw, 4.85rem);
+  margin: 0 auto 0.75rem;
+  font-size: clamp(2.5rem, 5.4vw, 4.35rem);
   font-weight: 620;
   letter-spacing: -0.04em;
-  line-height: 1.02;
+  line-height: 1.03;
   max-width: 15ch;
   background: linear-gradient(180deg, #ffffff 0%, #c8c8d0 100%);
   -webkit-background-clip: text;
@@ -180,11 +180,11 @@ input {
 }
 
 .hero-sub {
-  margin: 0 auto 2rem;
-  font-size: clamp(1.05rem, 1.5vw, 1.28rem);
+  margin: 0 auto 1.4rem;
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
   color: var(--ink-muted);
   max-width: 44ch;
-  line-height: 1.5;
+  line-height: 1.48;
 }
 
 .hero-actions {
@@ -192,11 +192,11 @@ input {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.8rem;
-  margin-bottom: 1.1rem;
+  margin-bottom: 0.85rem;
 }
 
 .hero-meta {
-  margin: 0 0 3.25rem;
+  margin: 0 0 1.85rem;
   font-size: 0.84rem;
   color: var(--ink-subtle);
 }
@@ -234,16 +234,16 @@ input {
 }
 
 .stage-body {
-  padding: clamp(2rem, 4.5vw, 3.75rem) 1.5rem;
+  padding: clamp(1.4rem, 2.8vw, 2.4rem) 1.5rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: clamp(2rem, 5vw, 4.5rem);
+  gap: clamp(1.75rem, 4.5vw, 4rem);
 }
 
 .stage-window {
-  width: min(100%, 355px);
+  width: min(100%, 315px);
   height: auto;
   display: block;
   border-radius: 12px;
