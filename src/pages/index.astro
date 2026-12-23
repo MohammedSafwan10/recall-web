@@ -1,0 +1,374 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const downloadUrl = 'https://github.com/MohammedSafwan10/Recall/releases/latest/download/Recall-arm64.dmg';
+const repoUrl = 'https://github.com/MohammedSafwan10/Recall';
+---
+<BaseLayout
+  title="Recall for macOS"
+  description="Press Option + V anywhere on your Mac to search, preview, pin, and paste everything you copied."
+>
+  <header class="ts-window">
+    <nav class="menu" data-ts-menu aria-label="Primary">
+      <a class="brand-link" href="/" rel="home">
+        <img src="/recall-icon.png" alt="Recall app icon" width="24" height="24" />
+        <span>Recall</span>
+      </a>
+      <div class="menu-links">
+        <a href="#shortcuts">Shortcuts</a>
+        <a href="#install">Install</a>
+        <a href="/privacy">Privacy</a>
+        <a href={repoUrl} data-ts-keep>GitHub</a>
+      </div>
+    </nav>
+
+    <h1 class="title">Option + V on macOS</h1>
+
+    <p class="context">
+      Everything you copy, right at your cursor. Text, screenshots, links, and colors stay saved privately on your Mac.
+    </p>
+
+    <div class="action">
+      <a class="ts-button" href={downloadUrl}>Download for macOS</a>
+      <a class="text-link" href="#install">How to install</a>
+    </div>
+
+    <div class="work" aria-label="Interactive Recall preview">
+      <div class="mac-panel" id="hero-panel">
+        <div class="mac-drag-bar"><div class="mac-drag-pill"></div></div>
+        <div class="mac-search">
+          <label for="hero-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search clipboard</label>
+          <input id="hero-search" type="text" placeholder="Search clipboard..." autocomplete="off" />
+          <span class="mac-kbd">⌥V</span>
+        </div>
+        <div class="mac-tabs" role="tablist" aria-label="Filter clipboard history">
+          <button class="mac-tab" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button class="mac-tab" role="tab" aria-selected="false" data-filter="pinned">Pinned</button>
+          <button class="mac-tab" role="tab" aria-selected="false" data-filter="image">Images</button>
+          <button class="mac-tab" role="tab" aria-selected="false" data-filter="link">Links</button>
+        </div>
+        <div class="mac-list" id="hero-list"></div>
+      </div>
+
+      <div class="mac-scratchpad" aria-live="polite">
+        <span>Pasted</span>
+        <code id="hero-output">Click any item above to try it</code>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="history">
+      <h2>Stop losing what you just copied</h2>
+      <p class="section-lead">
+        Copy a link, then copy a screenshot, and your Mac forgets the link. Recall remembers thousands of clips and images automatically.
+      </p>
+
+      <div class="seam-grid">
+        <div class="seam-panel">
+          <p class="seam-caption">Without Recall</p>
+          <div class="slot-stack">
+            <div class="slot-item is-lost">Flight confirmation #K92M4</div>
+            <div class="slot-item is-lost">Screenshot · 1440×900</div>
+            <div class="slot-item">https://maps.apple.com/?q=Airport</div>
+          </div>
+        </div>
+
+        <div class="seam-panel is-dark">
+          <p class="seam-caption">With Recall</p>
+          <div class="slot-stack">
+            <div class="slot-item">https://maps.apple.com/?q=Airport</div>
+            <div class="slot-item">Screenshot · 1440×900</div>
+            <div class="slot-item">Flight confirmation #K92M4</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="search">
+      <h2>Type a word, find it in a second</h2>
+      <p class="section-lead">
+        Press Option + V and start typing. Search matches any words in your text, or even the app you copied from.
+      </p>
+
+      <div class="sandbox-bar">
+        <label for="sandbox-query" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Filter sample clips</label>
+        <input id="sandbox-query" class="sandbox-input" type="text" placeholder="Try typing: flight, figma, or safari" />
+        <button type="button" class="ts-button-secondary" id="sandbox-add">Copy sample</button>
+        <button type="button" class="ts-button-secondary" id="sandbox-reset">Reset</button>
+      </div>
+
+      <div class="sandbox-results" id="sandbox-results"></div>
+    </section>
+
+    <section class="section" id="essentials">
+      <h2>Quiet, private, and tiny</h2>
+
+      <dl class="spec-list">
+        <div class="spec-row">
+          <dt>Pin what you reuse</dt>
+          <dd>Keep addresses, links, replies, or images pinned to the top forever. Unpinned history cleans itself up automatically.</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Preview before you paste</dt>
+          <dd>Press Space on any item to see the full screenshot or read a long note before pasting it into your app.</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Stays on your Mac</dt>
+          <dd>No accounts, no cloud sync, and no tracking. Passwords copied from Apple Passwords, 1Password, or Bitwarden are skipped automatically.</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Made for macOS</dt>
+          <dd>A 2 MB native Mac app that opens cleanly over full-screen windows, drags smoothly, and starts at login if you want.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="section" id="shortcuts">
+      <h2 class="step-heading">Shortcuts</h2>
+
+      <table class="shortcuts-table">
+        <thead>
+          <tr>
+            <th>Keys</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="key-cap">Option + V</span></td><td>Open or close Recall anywhere</td></tr>
+          <tr><td><span class="key-cap">Enter</span></td><td>Paste selected item</td></tr>
+          <tr><td><span class="key-cap">Cmd + 1</span> to <span class="key-cap">9</span></td><td>Quick paste top items</td></tr>
+          <tr><td><span class="key-cap">Space</span></td><td>Preview full image or text</td></tr>
+          <tr><td><span class="key-cap">Cmd + P</span></td><td>Pin or unpin to top</td></tr>
+          <tr><td><span class="key-cap">Tab</span></td><td>Switch tabs (All, Pinned, Images, Links)</td></tr>
+          <tr><td><span class="key-cap">Esc</span></td><td>Close</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="install">
+      <h2>Get Recall for Mac</h2>
+      <p class="section-lead">
+        Free for macOS 14+ on Apple Silicon. Takes 10 seconds to set up.
+      </p>
+
+      <div class="install-grid">
+        <div>
+          <ol class="install-steps">
+            <li><strong>Download Recall</strong> and drag it into your Applications folder.</li>
+            <li><strong>Open Recall</strong> and press <strong>Option + V</strong> anywhere on screen.</li>
+            <li><strong>Turn on Auto-Paste</strong> once in System Settings so clicking an item pastes it right away.</li>
+          </ol>
+
+          <div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;">
+            <a class="ts-button" href={downloadUrl}>Download for macOS</a>
+            <a class="text-link" href={repoUrl}>Open source on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Recall by NexDark Labs</span>
+    <div class="footer-links">
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href={repoUrl}>GitHub</a>
+      <a href={downloadUrl}>Download</a>
+    </div>
+  </footer>
+
+  <script is:inline>
+    const INITIAL_CLIPS = [
+      { id: 1, kind: 'image', text: 'Screenshot · 2940×1912', app: 'Preview', time: 'now', pinned: true },
+      { id: 2, kind: 'text', text: 'Flight confirmation #K92M4 · Gate B12 at 4:30 PM', app: 'Mail', time: '2m', pinned: true },
+      { id: 3, kind: 'link', text: 'https://maps.apple.com/?q=Airport', app: 'Safari', time: '5m', pinned: false },
+      { id: 4, kind: 'color', text: '#3B82F6', app: 'Figma', time: '9m', pinned: false },
+      { id: 5, kind: 'text', text: '221B Baker Street, Apt 4B, London', app: 'Notes', time: '14m', pinned: false }
+    ];
+
+    let clips = INITIAL_CLIPS.map((c) => ({ ...c }));
+    let heroFilter = 'all';
+    let heroQuery = '';
+    let selectedId = clips[0].id;
+
+    const heroList = document.getElementById('hero-list');
+    const heroSearch = document.getElementById('hero-search');
+    const heroOutput = document.getElementById('hero-output');
+    const heroTabs = document.querySelectorAll('.mac-tab');
+
+    const sandboxQuery = document.getElementById('sandbox-query');
+    const sandboxResults = document.getElementById('sandbox-results');
+    const sandboxAdd = document.getElementById('sandbox-add');
+    const sandboxReset = document.getElementById('sandbox-reset');
+
+    function filterItems(items, filter, query) {
+      const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      return items
+        .filter((item) => {
+          if (filter === 'pinned' && !item.pinned) return false;
+          if (filter !== 'all' && filter !== 'pinned' && item.kind !== filter) return false;
+          if (!tokens.length) return true;
+          const hay = `${item.text} ${item.app} ${item.kind}`.toLowerCase();
+          return tokens.every((t) => hay.includes(t));
+        })
+        .sort((a, b) => Number(b.pinned) - Number(a.pinned));
+    }
+
+    function renderHero() {
+      const visible = filterItems(clips, heroFilter, heroQuery);
+      heroList.innerHTML = '';
+      if (!visible.length) {
+        const empty = document.createElement('div');
+        empty.style.padding = '2.5rem 1rem';
+        empty.style.textAlign = 'center';
+        empty.style.fontSize = '12.5px';
+        empty.style.color = 'rgba(245,245,247,0.62)';
+        empty.textContent = 'No matching items';
+        heroList.appendChild(empty);
+        return;
+      }
+
+      visible.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'mac-row' + (item.id === selectedId ? ' is-selected' : '');
+        row.setAttribute('role', 'button');
+        row.setAttribute('tabindex', '0');
+
+        if (item.kind === 'image') {
+          const thumb = document.createElement('div');
+          thumb.className = 'mac-thumb';
+          thumb.innerHTML = '<svg width="42" height="24" viewBox="0 0 42 24" fill="none" aria-hidden="true"><rect x="1" y="1" width="40" height="22" rx="3" stroke="rgba(255,255,255,0.3)"/><rect x="5" y="6" width="14" height="3" rx="1.5" fill="rgba(255,255,255,0.5)"/><rect x="5" y="12" width="24" height="2.5" rx="1.25" fill="rgba(255,255,255,0.24)"/><rect x="5" y="16.5" width="18" height="2.5" rx="1.25" fill="rgba(255,255,255,0.18)"/></svg>';
+          row.appendChild(thumb);
+        } else if (item.kind === 'color') {
+          const sw = document.createElement('div');
+          sw.className = 'mac-swatch';
+          sw.style.background = item.text;
+          row.appendChild(sw);
+        }
+
+        const body = document.createElement('div');
+        body.className = 'mac-row-body';
+
+        const text = document.createElement('div');
+        text.className = 'mac-row-text';
+        text.textContent = item.text;
+        body.appendChild(text);
+
+        const meta = document.createElement('div');
+        meta.className = 'mac-row-meta';
+        meta.textContent = `${item.pinned ? 'Pinned · ' : ''}${item.app} · ${item.time}`;
+        body.appendChild(meta);
+        row.appendChild(body);
+
+        const actions = document.createElement('div');
+        actions.className = 'mac-row-actions';
+
+        const pinBtn = document.createElement('button');
+        pinBtn.type = 'button';
+        pinBtn.className = 'mac-mini-btn' + (item.pinned ? ' is-pinned' : '');
+        pinBtn.textContent = item.pinned ? 'Unpin' : 'Pin';
+        pinBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          item.pinned = !item.pinned;
+          renderHero();
+          renderSandbox();
+        });
+        actions.appendChild(pinBtn);
+
+        if (idx < 9) {
+          const kbd = document.createElement('span');
+          kbd.className = 'mac-kbd';
+          kbd.textContent = `⌘${idx + 1}`;
+          actions.appendChild(kbd);
+        }
+
+        row.appendChild(actions);
+
+        const selectAndPaste = () => {
+          selectedId = item.id;
+          heroOutput.textContent = item.text;
+          renderHero();
+        };
+        row.addEventListener('click', selectAndPaste);
+        row.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectAndPaste();
+          }
+        });
+        heroList.appendChild(row);
+      });
+    }
+
+    function renderSandbox() {
+      const visible = filterItems(clips, 'all', sandboxQuery.value);
+      sandboxResults.innerHTML = '';
+      visible.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'sandbox-card';
+
+        const text = document.createElement('div');
+        text.className = 'sandbox-card-text';
+        text.textContent = item.text;
+        card.appendChild(text);
+
+        const meta = document.createElement('div');
+        meta.className = 'sandbox-card-meta';
+        meta.innerHTML = `<span>${item.app}</span><span>${item.pinned ? 'Pinned' : item.time}</span>`;
+        card.appendChild(meta);
+        sandboxResults.appendChild(card);
+      });
+    }
+
+    heroTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        heroFilter = tab.dataset.filter;
+        heroTabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+        renderHero();
+      });
+    });
+
+    heroSearch.addEventListener('input', (e) => {
+      heroQuery = e.target.value;
+      renderHero();
+    });
+
+    sandboxQuery.addEventListener('input', renderSandbox);
+
+    let extraCount = 0;
+    const extraSamples = [
+      { kind: 'link', text: 'https://nexdark.com', app: 'Safari' },
+      { kind: 'text', text: 'Meeting link: zoom.us/j/948201948', app: 'Calendar' },
+      { kind: 'color', text: '#10B981', app: 'Figma' }
+    ];
+
+    sandboxAdd.addEventListener('click', () => {
+      const sample = extraSamples[extraCount % extraSamples.length];
+      extraCount += 1;
+      const existing = clips.find((c) => c.text === sample.text);
+      if (existing) {
+        existing.time = 'now';
+      } else {
+        clips.unshift({ id: Date.now() + extraCount, ...sample, time: 'now', pinned: false });
+      }
+      renderHero();
+      renderSandbox();
+    });
+
+    sandboxReset.addEventListener('click', () => {
+      clips = INITIAL_CLIPS.map((c) => ({ ...c }));
+      sandboxQuery.value = '';
+      heroQuery = '';
+      heroSearch.value = '';
+      heroFilter = 'all';
+      heroTabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.filter === 'all')));
+      renderHero();
+      renderSandbox();
+    });
+
+    renderHero();
+    renderSandbox();
+  </script>
+</BaseLayout>
