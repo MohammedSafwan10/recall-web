@@ -18,9 +18,15 @@ const repoUrl = 'https://github.com/MohammedSafwan10/Recall';
         <a href="#features">Features</a>
         <a href="#shortcuts">Shortcuts</a>
         <a href="/privacy">Privacy</a>
-        <a href={repoUrl}>GitHub</a>
       </div>
-      <a class="nav-cta" href={downloadUrl}>Download</a>
+      <div class="nav-actions">
+        <a class="icon-btn" href={repoUrl} aria-label="GitHub" title="GitHub">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+          </svg>
+        </a>
+        <a class="nav-cta" href={downloadUrl}>Download</a>
+      </div>
     </nav>
   </div>
 
@@ -31,9 +37,8 @@ const repoUrl = 'https://github.com/MohammedSafwan10/Recall';
     </p>
     <div class="hero-actions">
       <a class="btn-primary" href={downloadUrl}>Download for macOS</a>
-      <a class="btn-ghost" href={repoUrl}>View on GitHub</a>
     </div>
-    <p class="hero-meta">macOS 14+ · Apple Silicon · 1.7 MB · Apple-Notarized</p>
+    <p class="hero-meta">macOS 14+ on Apple Silicon, 1.7 MB, Apple-notarized.</p>
 
     <div class="mac-stage">
       <div class="mac-menubar" aria-hidden="true">
@@ -76,18 +81,18 @@ const repoUrl = 'https://github.com/MohammedSafwan10/Recall';
     <section class="section" id="features">
       <div class="section-head">
         <h2>Everything you copied, organized.</h2>
-        <p>Fast native Mac app with zero accounts, zero cloud sync, and zero bloat.</p>
+        <p>Local clipboard history with no account or cloud sync.</p>
       </div>
 
       <div class="bento">
         <div class="tile tile-wide">
           <div>
-            <h3>Instant multi-word search</h3>
+            <h3>Multi-word search</h3>
             <p>Press Option + V and type. Matches words in any order, plus the app you copied from.</p>
           </div>
           <div class="search-box">
             <label for="bento-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search sample clips</label>
-            <input id="bento-search" class="search-input" type="text" placeholder="Try: chrome, baker, or 3b82f6" />
+            <input id="bento-search" class="search-input" type="text" placeholder="chrome, baker, 3b82f6" />
             <button type="button" class="btn-ghost btn-sm" id="bento-reset">Reset</button>
           </div>
           <div class="mini-list" id="bento-list"></div>
@@ -95,7 +100,7 @@ const repoUrl = 'https://github.com/MohammedSafwan10/Recall';
 
         <div class="tile tile-narrow">
           <div>
-            <h3>Pin favorites to the top</h3>
+            <h3>Pin to top</h3>
             <p>Press Cmd + P to lock links, addresses, or images at the top so they never expire.</p>
           </div>
           <div class="pin-card">
@@ -152,8 +157,7 @@ const repoUrl = 'https://github.com/MohammedSafwan10/Recall';
 
     <section class="section" id="shortcuts">
       <div class="section-head">
-        <h2>Keyboard first.</h2>
-        <p>Every action is one keystroke away.</p>
+        <h2>Keyboard shortcuts</h2>
       </div>
 
       <div class="shortcut-grid">
@@ -195,11 +199,10 @@ const repoUrl = 'https://github.com/MohammedSafwan10/Recall';
     <section class="section" id="install">
       <div class="download-band">
         <img src="/recall-icon.png" alt="Recall app icon" width="72" height="72" class="download-icon" />
-        <h2>Ready for your Mac.</h2>
+        <h2>Download Recall</h2>
         <p>Free, open source, and Apple-notarized. Works on macOS 14+ with Apple Silicon.</p>
         <div class="hero-actions" style="margin-bottom:0;">
-          <a class="btn-primary" href={downloadUrl}>Download Recall for macOS</a>
-          <a class="btn-ghost" href={repoUrl}>GitHub</a>
+          <a class="btn-primary" href={downloadUrl}>Download for macOS</a>
         </div>
 
         <div class="download-steps">
