@@ -405,18 +405,19 @@ main {
 .bento {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 2.25rem 2.5rem;
 }
 
 .tile {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 1.5rem;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 1.5rem 0 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 1.25rem;
+  justify-content: flex-start;
+  gap: 1.15rem;
 }
 
 .tile-wide {
@@ -474,7 +475,6 @@ main {
 .mini-list {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
 }
 
 .mini-row {
@@ -482,11 +482,16 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.65rem 0.8rem;
-  border-radius: 9px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
+  padding: 0.65rem 0.25rem;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
   font-size: 0.88rem;
+}
+
+.mini-row:last-child {
+  border-bottom: 0;
 }
 
 .mini-row-text {
@@ -505,28 +510,32 @@ main {
 .pin-card {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
 }
 
 .pin-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.65rem 0.85rem;
-  border-radius: 9px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
+  padding: 0.65rem 0.25rem;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
   font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.pin-row:last-child {
+  border-bottom: 0;
 }
 
 .pin-row.is-pinned {
-  border-color: rgba(255, 255, 255, 0.2);
-  background: #1d1d22;
+  color: var(--ink);
 }
 
 .pin-tag {
   font-size: 0.76rem;
-  color: var(--ink-muted);
+  color: var(--ink-subtle);
 }
 
 .swatch-inline {
@@ -541,14 +550,14 @@ main {
 .privacy-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.55rem;
+  gap: 1rem;
 }
 
 .privacy-pill {
-  padding: 0.65rem 0.8rem;
-  border-radius: 9px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
+  padding: 0.5rem 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
   font-size: 0.86rem;
   color: var(--ink-muted);
 }
@@ -557,14 +566,14 @@ main {
   display: block;
   color: var(--ink);
   font-weight: 560;
-  margin-bottom: 2px;
+  margin-bottom: 3px;
 }
 
 /* Shortcuts tactile grid */
 .shortcut-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: 0 2.5rem;
 }
 
 .shortcut-card {
@@ -572,10 +581,11 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.95rem 1.15rem;
-  border-radius: 12px;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  padding: 0.95rem 0.15rem;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .shortcut-card span {
@@ -607,13 +617,12 @@ main {
 
 /* Final Download Band */
 .download-band {
-  margin-top: 1rem;
-  padding: clamp(3rem, 6vw, 4.75rem) 1.5rem;
-  border-radius: 22px;
-  border: 1px solid var(--line-strong);
-  background:
-    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08), transparent 60%),
-    var(--surface);
+  margin-top: 0;
+  padding: clamp(3rem, 6vw, 4.75rem) 0 1rem;
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
   text-align: center;
 }
 
@@ -639,21 +648,22 @@ main {
 }
 
 .download-steps {
-  margin: 2rem auto 0;
-  max-width: 34rem;
+  margin: 2.25rem auto 0;
+  max-width: 38rem;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: 1.25rem;
   text-align: left;
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   color: var(--ink-muted);
 }
 
 .download-step {
-  padding: 0.8rem 0.9rem;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--line);
+  padding: 0.85rem 0 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
 }
 
 .download-step strong {
