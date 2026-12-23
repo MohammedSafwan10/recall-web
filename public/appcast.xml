@@ -6,16 +6,16 @@
     <description>Updates for Recall for macOS</description>
     <language>en</language>
     <item>
-      <title>Recall 1.2.0</title>
-      <pubDate>Wed, 23 Dec 2026 10:44:09 +0000</pubDate>
-      <sparkle:version>3</sparkle:version>
-      <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
+      <title>Recall 1.3.0</title>
+      <pubDate>Wed, 23 Dec 2026 11:09:57 +0000</pubDate>
+      <sparkle:version>4</sparkle:version>
+      <sparkle:shortVersionString>1.3.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <sparkle:releaseNotesLink>https://github.com/MohammedSafwan10/Recall/releases/tag/v1.2.0</sparkle:releaseNotesLink>
+      <sparkle:releaseNotesLink>https://github.com/MohammedSafwan10/Recall/releases/tag/v1.3.0</sparkle:releaseNotesLink>
       <enclosure
-        url="https://github.com/MohammedSafwan10/Recall/releases/download/v1.2.0/Recall-arm64.dmg"
-        sparkle:edSignature="VRQKjd/jnY8mbafSoBxlpifAAl8fPsgYj/DVj6fUQxgMR66ZPWYUrxkYuW5ROEKIaBaaYKHZSS5lkV8S4BkjBg=="
-        length="2929206"
+        url="https://github.com/MohammedSafwan10/Recall/releases/download/v1.3.0/Recall-v1.3.0-arm64.zip"
+        sparkle:edSignature="0Kf57aactxsQiZg5gcGgL+Sxgva5E1yE7vICRWfJUgcaRtnMNHu9PHZohEtoEmSJB3R4V/nfjQrtug9UH+9aCA=="
+        length="2750336"
         type="application/octet-stream"
       />
     </item>
