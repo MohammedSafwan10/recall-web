@@ -147,11 +147,9 @@ input {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: clamp(1.25rem, 3vw, 2.5rem);
-  min-height: 32rem;
+  background: transparent;
+  border: 0;
+  padding: clamp(0.5rem, 1.5vw, 1.25rem);
 }
 
 .ts-button {
